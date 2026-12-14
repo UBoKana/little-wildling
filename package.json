@@ -1,0 +1,36 @@
+{
+  "name": "little-wildling",
+  "version": "1.0.0",
+  "description": "A living elemental desktop companion",
+  "main": "main.js",
+  "author": "Little Wildling",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.littlewildling.desktop",
+    "productName": "Little Wildling",
+    "asar": true,
+    "directories": { "output": "release" },
+    "files": ["main.js", "preload.js", "overlay.html", "game/**/*", "assets/**/*", "package.json"],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "artifactName": "Little-Wildling-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Little Wildling",
+      "runAfterFinish": true
+    }
+  }
+}

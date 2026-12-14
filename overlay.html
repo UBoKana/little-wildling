@@ -1,0 +1,13 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;font-family:system-ui,sans-serif;color:#20352e}
+.bar{width:100%;height:76px;margin:3px auto;padding:5px 12px 5px 7px;display:flex;align-items:center;gap:9px;border:1px solid #c9dfc9;border-radius:20px;background:rgba(255,253,247,.96);box-shadow:0 5px 22px #183c2c35;backdrop-filter:blur(12px);cursor:pointer;user-select:none}
+.sprite{width:64px;height:62px;flex:none;display:grid;place-items:center;transform:translateX(0);transition:transform .16s ease-out;filter:drop-shadow(0 3px 3px #2344)}.sprite svg{width:100%;height:100%;overflow:visible;animation:bob 2.8s ease-in-out infinite}.sprite.sleep svg{animation:sleep 4s ease-in-out infinite}.bar.playful .sprite svg{animation:bob .75s ease-in-out infinite}.txt{min-width:0}.name{font-weight:850;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.status{font-size:10px;color:#718077;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hint{font-size:9px;color:#9b8661;margin-top:2px}@keyframes bob{50%{transform:translateY(-5px) rotate(3deg)}}@keyframes sleep{50%{transform:translateY(2px) scale(.97)}}
+</style></head><body><div class="bar" id="bar" title="Click to open Little Wildling"><div class="sprite" id="sprite"></div><div class="txt"><div class="name" id="name">Your Wildling</div><div class="status" id="status">Waiting for your pet…</div><div class="hint">Little Wildling · desktop companion</div></div></div>
+<script>
+const $=id=>document.getElementById(id);let state=null,pointer={x:155,y:38},lastMove=0;
+function draw(s){if(!s)return;state=s;$('name').textContent=s.name||s.nameEgg||'Your Egg';$('status').textContent=s.status||'Hanging out nearby';if(s.art&&/^<svg[\s>]/i.test(s.art))$('sprite').innerHTML=s.art;$('sprite').classList.toggle('sleep',!!s.sleeping);$('bar').classList.toggle('playful',!!s.playful);}
+window.wildlingDesktop?.onState(draw);
+window.wildlingDesktop?.onPointer(p=>{if(Math.abs(p.x-pointer.x)>1||Math.abs(p.y-pointer.y)>1)lastMove=Date.now();pointer=p;if(!state?.playful||state?.sleeping||Date.now()-lastMove>1800){$('sprite').style.transform='translateX(0)';return;}const dx=Math.max(-42,Math.min(42,(p.x-68)*.18));$('sprite').style.transform=`translateX(${dx}px) rotate(${dx>2?8:dx< -2?-8:0}deg)`;});
+$('bar').addEventListener('click',()=>window.wildlingDesktop?.showGame());
+</script></body></html>
